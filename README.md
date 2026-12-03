@@ -107,3 +107,12 @@ The MPK's supported **trigger items** and the corresponding actions are describe
 |Book and Quill|Give the player a potion, that when thrown, runs each of the book's pages as a command. If the book is named (via anvil), the name is copied to the potion so you can tell it apart from others.|Each page should contain a command exactly as it would be typed into chat: no extra space before or after, and no newlines. One potion is given per book.|
 |Book and Quill, named "AUTO"|Run each of the book's pages as a command. The commands are run *after* any teleport/gamemode/difficulty actions.|Each page should contain a command exactly as it would be typed into chat: no extra space before or after, and no newlines.|
 |Barrel|Treat the items in the barrel as trigger items. This allows you combine several trigger items into a single trigger item, like the presets in [`hotbar.nbt`](https://github.com/Knawk/mc-MiniPracticeKit/raw/master/hotbar.nbt).|To get a barrel with items into your inventory, hold CTRL and press pick-block on a barrel with the items you want. Recursion is not supported; barrels inside barrels will not be "unpacked".|
+
+## Duos Blind preset
+
+Hotbar 1 slot 7 includes a **Duos Blind** barrel for `doogile` and `bbiddd`:
+
+- Contains separate Chest + White Shulker Box inventories named `doogile` and `bbiddd`. Any Chest or Shulker Box named `doogile` or `bbiddd` (either renamed in an anvil or saved via `CTRL + pick-block`) is delivered only to that player.
+- Locates a valid Nether Fortress blaze spawner (preferring fortresses in the first stronghold ring, radius 160-352 in Nether coords), builds and lights a safe Nether portal nearby without touching the spawner, sends `bbiddd` through to the Overworld, and places `doogile` in the Nether next to the portal facing the spawner.
+- Regenerate `give-mpk.txt` and `hotbar.nbt` from source with `python duos_blind.py`, and run verification tests with `python -m unittest test_duos_blind.py -v`.
+
